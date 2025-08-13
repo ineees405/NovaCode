@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaCode | Web & App Solutions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="icon" href="nc_logo.png" type="image/png">
+  <meta name="theme-color" content="#151528">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    :root{
+      --bg:#0e0e13; --panel:#141423; --panel-2:#1a1a2e;
+      --text:#e8e8ff; --muted:#b6b6d6;
+      --brand:#6a5acd; --brand-2:#8b7df5; --accent:#ff6b6b; --ok:#4cd97b;
+      --stroke:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{scroll-behavior:smooth;background:linear-gradient(180deg,#0b0b12,#0e0e13);color:var(--text);font-family:'Poppins',sans-serif;line-height:1.6}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:1000;backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(180deg,rgba(10,10,18,.9),rgba(10,10,18,.6));
+      display:flex;justify-content:space-between;align-items:center;gap:20px;
+      padding:14px 28px;border-bottom:1px solid var(--stroke)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo-dot{width:12px;height:12px;border-radius:50%;background:conic-gradient(from 120deg,var(--brand),#3ec5ff,#00ffd5,var(--brand-2));
+      box-shadow:0 0 18px rgba(138,125,245,.6); animation:pulseDot 2.8s ease-in-out infinite;}
+    @keyframes pulseDot{50%{transform:scale(1.15); filter:brightness(1.2)}}
+    header h1{font-size:22px;color:var(--brand-2)}
+    nav a{margin:0 10px;color:var(--muted);font-weight:500;position:relative}
+    nav a:hover,nav a.active{color:#fff}
+    nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2));border-radius:2px}
+
+    section{padding:110px 20px 80px;max-width:1200px;margin:auto}
+    h2{font-size:34px;text-align:center;margin-bottom:18px;background:linear-gradient(90deg,#fff,var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{max-width:900px;margin:8px auto 28px;color:var(--muted);text-align:center}
+
+    /* Buttons */
+    .btn{display:inline-block;padding:12px 28px;border-radius:30px;border:1px solid var(--stroke);font-weight:600;transition:.25s;box-shadow:var(--shadow)}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:0;position:relative;overflow:hidden;transform:translateZ(0)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-primary::before{
+      content:""; position:absolute; inset:-1px;
+      background: radial-gradient(60% 60% at 30% 0%, rgba(255,255,255,.18), transparent 60%);
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .btn-primary:hover::before{ opacity: .35; }
+    .btn-ghost{background:transparent;color:#fff}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+
+    /* HERO */
+    #hero{position:relative;isolation:isolate;padding:170px 20px 160px;text-align:center;color:#fff;overflow:hidden;border-bottom:1px solid var(--stroke);
+      background:radial-gradient(1200px 600px at 10% 10%, rgba(106,90,205,0.12), transparent 60%),
+                 radial-gradient(1000px 600px at 90% 20%, rgba(0,255,213,0.06), transparent 50%),
+                 linear-gradient(180deg,#0b0b12,#111126);}
+    #hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url('assets/novacode-hero.jpg') center/cover no-repeat;opacity:.20;transform:scale(1.06)}
+    #hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,19,.75),rgba(14,14,19,.9))}
+    #hero .badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:8px 14px;border-radius:999px;border:1px solid var(--stroke);background:rgba(106,90,205,.08)}
+    #hero h1{font-size:54px;margin-bottom:10px}
+    #hero h3{font-weight:300;color:var(--muted);max-width:920px;margin:0 auto 20px}
+    .cta-row{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    /* Float sparkles */
+    .sparkle{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;animation:float 12s ease-in-out infinite alternate}
+    .s1{width:280px;height:280px;background:radial-gradient(circle,#7a6ded,transparent 60%);left:-60px;top:40px}
+    .s2{width:360px;height:360px;background:radial-gradient(circle,#00ffd5,transparent 60%);right:-80px;top:120px;animation-delay:2s}
+    @keyframes float{to{transform:translateY(-18px) translateX(10px)}}
+
+    /* Grids & Cards */
+    .grid{display:grid;gap:22px}
+    .services{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .skills{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .projects{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--stroke);border-radius:14px;padding:22px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+    .service-card i,.skill-card i{font-size:36px;color:var(--brand);margin-bottom:10px}
+    .service-card{transition:transform .25s ease, box-shadow .25s ease}
+    .service-card:hover{transform:translateY(-6px) rotateX(1.2deg) rotateY(-1.2deg)}
+    .price{color:var(--accent);font-size:18px;margin-top:12px}
+    .price{display:none !important;} /* hide visible prices */
+
+    /* Portfolio */
+    .project{border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--stroke);transition:.3s;cursor:zoom-in}
+    .project img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:center;transition:transform .35s, filter .35s}
+    .project:hover{transform:translateY(-6px)}
+    .project:hover img{transform:scale(1.04); filter:saturate(1.1)}
+    .project div{padding:16px}
+    .project h3{color:var(--brand-2)}
+    .lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.85);justify-content:center;align-items:center;animation:fadeIn .2s ease}
+    .lightbox img{max-width:92%;max-height:86%;border-radius:12px;border:1px solid var(--stroke)}
+    .lightbox-close{position:fixed;top:18px;right:22px;font-size:26px;color:#fff;cursor:pointer}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    /* Stats / Process / Why Us */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+    .stat{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:18px;text-align:center}
+    .stat .num{font-size:34px;font-weight:700}
+    .pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .step{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:18px}
+    .step h4{margin:6px 0 4px}
+    .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+    .why .point{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:20px}
+    .why .point i{color:var(--ok);margin-right:8px}
+
+    /* Testimonials slider */
+    .slider{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--stroke);background:var(--panel)}
+    .slides{display:flex;transition:transform .6s}
+    .testimonial{min-width:100%;padding:28px;text-align:center;color:var(--muted)}
+    .testimonial .q{font-size:18px;color:#fff}
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+    .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.2s}
+    .dot.active{background:#fff;transform:scale(1.2)}
+
+    /* FAQ */
+    .faq{max-width:980px;margin:0 auto}
+    .faq details{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;margin:10px 0;overflow:hidden}
+    .faq summary{cursor:pointer;padding:16px 18px;font-weight:600;color:#fff;list-style:none}
+    .faq p{padding:0 18px 18px;color:#b6b6d6;text-align:left}
+
+    /* Footer & progress */
+    footer{text-align:center;padding:28px;background:var(--panel);color:#9a9ab6;border-top:1px solid var(--stroke)}
+    .scrollbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0%;z-index:1200}
+    .top-btn{position:fixed;right:18px;bottom:18px;z-index:1000;border-radius:999px}
+    .top-btn .btn{padding:10px 14px}
+
+    @media (max-width:640px){
+      #hero h1{font-size:38px}
+      header{padding:12px 16px}
+      nav{display:none}
+    }
+
+    /* --- Modal --- */
+    .modal{ z-index:9999; display:none; position:fixed; inset:0;
+      background: rgba(6,6,10,.80); backdrop-filter: blur(6px);
+      justify-content:center; align-items:center; }
+    .modal.open{ display:flex; }
+    .modal-content{
+      margin:0; max-height:90vh; overflow:auto;
+      transform: translateY(18px) scale(.98); opacity:0;
+      animation: modal-in .28s ease-out forwards;
+      background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));
+      border:1px solid var(--stroke); border-radius:14px; box-shadow:var(--shadow);
+      color:#fff; padding:24px; width:90%; max-width:520px; position:relative;
+    }
+    @keyframes modal-in{ to{ transform: translateY(0) scale(1); opacity: 1; } }
+
+    /* Reveal animations (staggered) */
+    .reveal{ opacity:0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in{ opacity:1; transform:none; }
+    .stagger > *{ transition-delay:.05s; }
+    .stagger > *:nth-child(2){ transition-delay:.10s; }
+    .stagger > *:nth-child(3){ transition-delay:.15s; }
+    .stagger > *:nth-child(4){ transition-delay:.20s; }
+    .stagger > *:nth-child(5){ transition-delay:.25s; }
+    .stagger > *:nth-child(6){ transition-delay:.30s; }
+    .stagger > *:nth-child(7){ transition-delay:.35s; }
+    .stagger > *:nth-child(8){ transition-delay:.40s; }
+
+    /* Close button effects */
+    .close{user-select:none;background:none;border:0;color:#fff;font-size:26px;position:absolute;top:12px;right:16px;cursor:pointer}
+    .close:hover{opacity:.9; transform:scale(1.06)}
+  </style>
+</head>
+<body>
+
+<div class="scrollbar" id="scrollbar"></div>
+
+<header>
+  <div class="brand"><span class="logo-dot"></span><h1>NovaCode</h1></div>
+  <nav id="mainNav">
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero" data-aos="fade-down">
+  <span class="sparkle s1" aria-hidden="true"></span>
+  <span class="sparkle s2" aria-hidden="true"></span>
+  <div class="badge"><i class="fa-solid fa-circle-check"></i> Trusted Web & App Partner</div>
+  <h1>NovaCode</h1>
+  <h3>Professional Web & App Development • Clean Code • Modern UX • Reliable Delivery</h3>
+  <div class="cta-row">
+    <a href="#services" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> Explore Services</a>
+    <a href="#contact" class="btn btn-ghost"><i class="fa-solid fa-envelope"></i> Get a Free Quote</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" data-aos="fade-up">
+  <h2>Our Services</h2>
+  <p class="lead">Clear packages that convert. Click any card for the full checklist & contact.</p>
+
+  <div class="grid services">
+    <div class="card service-card" onclick="openModal('Landing Page','✔ One-page design<br>✔ Responsive layout<br>✔ SEO ready<br>✔ CTA integration<br>✔ Basic contact form<br><b>Bonus:</b> 7‑day support')">
+      <i class="fa-solid fa-layer-group"></i><h3>Landing Page</h3><p class="price">From $80</p>
+      <p style="color:#b6b6d6">Perfect for launches & promos.</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Full Website','✔ 3–6 pages<br>✔ Responsive design<br>✔ Custom features<br>✔ UI/UX optimized<br>✔ Contact form + On-page SEO<br><b>Bonus:</b> 14‑day support')">
+      <i class="fa-solid fa-globe"></i><h3>Full Website</h3><p class="price">From $250</p>
+      <p style="color:#b6b6d6">Your brand, end‑to‑end.</p>
+    </div>
+    <div class="card service-card" onclick="openModal('E‑commerce','✔ Shop setup + products<br>✔ Payment integration<br>✔ Cart & checkout<br>✔ Email receipts<br>✔ Admin dashboard<br><b>Bonus:</b> 30‑day support')">
+      <i class="fa-solid fa-cart-shopping"></i><h3>E‑commerce</h3><p class="price">From $400</p>
+      <p style="color:#b6b6d6">Sell beautifully & securely.</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Business Catalog','✔ Product/gallery grid<br>✔ Categories & filters<br>✔ SEO optimization<br>✔ Inquiry forms<br><b>Bonus:</b> CSV import help')">
+      <i class="fa-solid fa-book-open"></i><h3>Business Catalog</h3><p class="price">From $300</p>
+      <p style="color:#b6b6d6">Showcase goods & services.</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Restaurant Website','✔ Digital menu + images<br>✔ Reservation/WhatsApp booking<br>✔ Google Maps + reviews<br>✔ Gallery page<br><b>Bonus:</b> Promo banner setup')">
+      <i class="fa-solid fa-mug-hot"></i><h3>Restaurant</h3><p class="price">From $350</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Mobile App','✔ Cross‑platform (PWA)<br>✔ Login/Auth<br>✔ API integration<br>✔ Installable app<br><b>Bonus:</b> Store‑ready assets')">
+      <i class="fa-solid fa-mobile-screen-button"></i><h3>Mobile App</h3><p class="price">From $600</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Fixes & Optimization','✔ Bug fixing<br>✔ Speed boost (Core Web Vitals)<br>✔ SEO tuning<br>✔ UI/UX polish<br>✔ Mobile responsiveness')">
+      <i class="fa-solid fa-wrench"></i><h3>Optimization</h3><p class="price">$50+</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Website Redesign','✔ UI/UX overhaul<br>✔ Layout restructuring<br>✔ Modern design system<br>✔ Mobile‑first<br>✔ Fast loading')">
+      <i class="fa-solid fa-palette"></i><h3>Redesign</h3><p class="price">From $150</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Portfolio Site','✔ 3 sections + gallery<br>✔ Contact form<br>✔ Grid portfolio with lightbox<br>✔ SEO & analytics<br><b>Best for:</b> Designers & freelancers')">
+      <i class="fa-solid fa-id-card-clip"></i><h3>Portfolio Website</h3><p class="price">From $120</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Maintenance Plan','✔ Backups & updates<br>✔ Uptime monitoring<br>✔ Minor edits<br>✔ Security watch<br><b>Cancel anytime</b>')">
+      <i class="fa-solid fa-shield-halved"></i><h3>Maintenance</h3><p class="price">$25 / mo</p>
+    </div>
+    <div class="card service-card" onclick="openModal('SEO Starter','✔ Keyword setup<br>✔ Meta/OG tags<br>✔ Sitemap + robots<br>✔ Speed audit<br>✔ Basic schema')">
+      <i class="fa-solid fa-magnifying-glass-chart"></i><h3>SEO Starter</h3><p class="price">$90</p>
+    </div>
+    <div class="card service-card" onclick="openModal('Booking/Forms','✔ Booking widget<br>✔ Calendars or WhatsApp<br>✔ Advanced forms<br>✔ Email notifications')">
+      <i class="fa-solid fa-calendar-check"></i><h3>Booking & Forms</h3><p class="price">From $70</p>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:20px"><b>Included in all builds:</b> responsive layout • clean code • basic SEO • performance pass • quick video handover.</p>
+</section>
+
+<!-- WHY US -->
+<section id="why" data-aos="zoom-in">
+  <h2>Why Choose NovaCode</h2>
+  <p class="lead">We focus on results, not buzzwords. Here’s how we de‑risk your project.</p>
+  <div class="why">
+    <div class="point"><h4><i class="fa-solid fa-bolt"></i> Fast Time‑to‑Launch</h4><p>Small sprints, daily progress, and early previews so you never wait in the dark.</p></div>
+    <div class="point"><h4><i class="fa-solid fa-circle-check"></i> Quality by Default</h4><p>Accessibility, mobile‑first, on‑page SEO, and performance baked in—no upsell.</p></div>
+    <div class="point"><h4><i class="fa-solid fa-hand-holding-dollar"></i> Clear Pricing</h4><p>Packages with guarantees and post‑launch support. No surprise fees.</p></div>
+    <div class="point"><h4><i class="fa-solid fa-comments"></i> Communication</h4><p>You get a private preview link and quick updates. Revisions are structured.</p></div>
+  </div>
+</section>
+
+<!-- QUICK STATS -->
+<section id="stats" data-aos="fade-up">
+  <h2>Results at a Glance</h2>
+  <div class="stats">
+    <div class="stat"><div class="num" data-count="60">0</div><div style="color:#b6b6d6">Projects Delivered</div></div>
+    <div class="stat"><div class="num" data-count="98">0</div><div style="color:#b6b6d6">Client Satisfaction %</div></div>
+    <div class="stat"><div class="num" data-count="5">0</div><div style="color:#b6b6d6">Avg. Days to Launch</div></div>
+    <div class="stat"><div class="num" data-count="24">0</div><div style="color:#b6b6d6">Support (h)</div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" data-aos="fade-right">
+  <h2>My Skills</h2>
+  <div class="grid skills">
+    <div class="card skill-card"><i class="fa-brands fa-html5"></i><h4>HTML & CSS</h4></div>
+    <div class="card skill-card"><i class="fa-brands fa-js"></i><h4>JavaScript</h4></div>
+    <div class="card skill-card"><i class="fa-brands fa-php"></i><h4>PHP & Forms</h4></div>
+    <div class="card skill-card"><i class="fa-brands fa-python"></i><h4>Python</h4></div>
+    <div class="card skill-card"><i class="fa-solid fa-mobile"></i><h4>Mobile Apps</h4></div>
+    <div class="card skill-card"><i class="fa-solid fa-database"></i><h4>Databases</h4></div>
+    <div class="card skill-card"><i class="fa-solid fa-file-lines"></i><h4>CV & Portfolios</h4></div>
+    <div class="card skill-card"><i class="fa-solid fa-lightbulb"></i><h4>Creative Solutions</h4></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" data-aos="fade-up">
+  <h2>How We Work</h2>
+  <p class="lead">A frictionless, transparent process from idea to launch.</p>
+  <div class="pipeline">
+    <div class="step"><h4>1. Discovery</h4><p>Goals, audience, style → clear plan & quote.</p></div>
+    <div class="step"><h4>2. Design</h4><p>Wireframes + visual prototype for approval.</p></div>
+    <div class="step"><h4>3. Build</h4><p>Responsive, fast, SEO‑friendly. Clean handoff.</p></div>
+    <div class="step"><h4>4. Launch</h4><p>Deploy, analytics, training, and 30‑day support.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" data-aos="fade-up">
+  <h2>My Old Work</h2>
+  <div class="projects">
+    <div class="project" data-full="old1.png">
+      <img src="old1.png" alt="Gym App" loading="lazy"><div><h3>Gym App</h3></div>
+    </div>
+    <div class="project" data-full="old2.png">
+      <img src="old2.png" alt="To Do List App" loading="lazy"><div><h3>To Do List App</h3></div>
+    </div>
+    <div class="project" data-full="old3.png">
+      <img src="old3.png" alt="Luxury Brand" loading="lazy"><div><h3>Luxury Brand Landing Page</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" data-aos="zoom-in">
+  <h2>What Clients Say</h2>
+  <p class="lead">Real feedback that shows reliability and results.</p>
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+      <div class="testimonial">
+        <div class="q">“Your ability to bring clarity to complexity and find the best solutions made all the difference. I’m truly proud of the result.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Awa, Sénégal</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Excellent job! Thank you for your help! Very very satisfied.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Léa, France</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Professional, fast, and pixel‑perfect. Clean code, zero headaches.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Omar, Morocco</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Launch was buttery smooth. Analytics and SEO already paying off.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Lucas, USA</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Clear communication, great design sense, and quick fixes.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Sara, Canada</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Transformed our catalog into a modern, fast site. Sales up.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — João, Portugal</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Pixel‑perfect on mobile. The handover video made edits easy.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Maya, UAE</div>
+      </div>
+      <div class="testimonial">
+        <div class="q">“Reliable, thoughtful, and on time. Highly recommend.”</div>
+        <div style="margin-top:8px;color:#b6b6d6">★★★★★ — Emil, Sweden</div>
+      </div>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" data-aos="fade-up">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>How fast can you deliver?</summary><p>Most landing pages in 3–5 days; full sites in 1–2 weeks depending on scope.</p></details>
+    <details><summary>What’s included in the price?</summary><p>Design, development, responsive layout, basic SEO, performance pass, and a short handover video.</p></details>
+    <details><summary>Do you provide revisions?</summary><p>Yes. Each package includes structured revisions. We iterate until your goals are met.</p></details>
+    <details><summary>Can you manage hosting & domains?</summary><p>Yes. I can handle setup, SSL, email, analytics, and provide credentials + documentation.</p></details>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="serviceModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()" aria-label="Close" title="Close (Esc)" tabindex="0">&times;</button>
+    <h3 id="serviceTitle"></h3>
+    <p id="serviceDesc"></p>
+    <!-- One single Reach Us; opens email with prefilled subject/body -->
+    <a href="mailto:nilkeser221@gmail.com?subject=Project%20Inquiry%20from%20NovaCode&body=Hi%20NovaCode%2C%0A%0AMy%20project%20is%3A%20"
+       class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Reach Us</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" data-aos="fade-up">
+  <h2>Contact Me</h2>
+  <p class="lead">Email me. I reply fast.</p>
+  <p style="text-align:center;font-weight:700;">
+    <a href="mailto:nilkeser221@gmail.com" style="color:var(--brand-2);text-decoration:underline;">nilkeser221@gmail.com</a>
+  </p>
+  <div style="text-align:center;margin-top:20px;">
+    <a href="mailto:nilkeser221@gmail.com?subject=Project%20Inquiry%20from%20NovaCode&body=Hi%20NovaCode%2C%0A%0AMy%20project%20is%3A%20"
+       class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Reach Us</a>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section style="padding:40px 20px;max-width:1200px;margin:0 auto 40px">
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div><h3 style="margin:0 0 6px">Ready to launch?</h3><p style="color:#b6b6d6;margin:0">Get a free quote and a clickable preview this week.</p></div>
+    <div><a href="#services" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Start a Project</a></div>
+  </div>
+</section>
+
+<footer><p>© 2025 NovaCode | All Rights Reserved</p></footer>
+<a href="#hero" class="top-btn" aria-label="Back to top"><span class="btn btn-ghost"><i class="fa-solid fa-arrow-up"></i></span></a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  'use strict';
+  AOS.init({ once:true, duration:750, offset:90 });
+
+  // Modal
+  var modal = document.getElementById('serviceModal');
+  function openModal(title, desc){
+    document.getElementById('serviceTitle').innerText = title;
+    document.getElementById('serviceDesc').innerHTML = desc;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  // Make the X keyboard-accessible
+  document.addEventListener('keydown', function(e){
+    var btn=document.querySelector('.close');
+    if(document.activeElement===btn && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); closeModal(); }
+  });
+
+  // Scroll progress + active nav
+  var bar=document.getElementById('scrollbar');
+  var navLinks=[].slice.call(document.querySelectorAll('#mainNav a'));
+  var sections=[].slice.call(document.querySelectorAll('section[id]'));
+  window.addEventListener('scroll', function(){
+    var h=document.documentElement;
+    var scrolled=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+    bar.style.width=scrolled+'%';
+    var current='';
+    sections.forEach(function(sec){ var top=sec.offsetTop-140; if(window.pageYOffset>=top) current=sec.getAttribute('id'); });
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+current); });
+  });
+
+  // Stats counter
+  var counters=[].slice.call(document.querySelectorAll('.num'));
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var el=entry.target, target=parseInt(el.dataset.count,10)||0, n=0;
+        var step=Math.max(1, Math.round(target/60));
+        var t=setInterval(function(){
+          n+=step; if(n>=target){n=target; clearInterval(t);}
+          el.textContent=n+(el.dataset.count==='98'?'%':'');
+        },16);
+        io.unobserve(el);
+      }
+    });
+  },{threshold:.4});
+  counters.forEach(function(c){ io.observe(c); });
+
+  // Testimonials slider (auto dots, hover pause)
+  var slides=document.getElementById('slides');
+  var dotsWrap=document.getElementById('dots');
+  var total=slides.children.length; var idx=0; var timer=null;
+
+  // build dots
+  for(var i=0;i<total;i++){
+    var d=document.createElement('span'); d.className='dot'+(i===0?' active':'');
+    (function(i2){ d.addEventListener('click', function(){ showSlide(i2,true); }); })(i);
+    dotsWrap.appendChild(d);
+  }
+  var dots=dotsWrap.children;
+
+  function showSlide(i,manual){
+    idx=(i+total)%total;
+    slides.style.transform='translateX(-'+(idx*100)+'%)';
+    for(var j=0;j<dots.length;j++){ dots[j].classList.toggle('active', j===idx); }
+    if(manual) restart();
+  }
+  function next(){ showSlide(idx+1,false); }
+  function start(){ timer=setInterval(next, 3200); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function restart(){ stop(); start(); }
+  start();
+  document.getElementById('slider').addEventListener('mouseenter', stop);
+  document.getElementById('slider').addEventListener('mouseleave', start);
+
+  // Staggered reveal on scroll
+  function addReveal(selector){
+    var wrap = document.querySelector(selector);
+    if(!wrap) return;
+    wrap.classList.add('stagger');
+    var kids = [].slice.call(wrap.children);
+    kids.forEach(function(k){ k.classList.add('reveal'); });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); obs.unobserve(entry.target); }
+      });
+    },{threshold:.2});
+    kids.forEach(function(k){ obs.observe(k); });
+  }
+  addReveal('.services'); addReveal('.skills'); addReveal('.projects');
+  addReveal('.why'); addReveal('.pipeline'); addReveal('.stats');
+
+  // Portfolio lightbox
+  var lb=document.createElement('div'); lb.className='lightbox'; lb.innerHTML='<span class="lightbox-close">&times;</span><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector('img'); var lbClose=lb.querySelector('.lightbox-close');
+  [].slice.call(document.querySelectorAll('.project')).forEach(function(card){
+    card.addEventListener('click', function(){
+      var src=card.getAttribute('data-full')||card.querySelector('img').getAttribute('src');
+      lbImg.setAttribute('src', src); lb.style.display='flex';
+    });
+  });
+  lbClose.addEventListener('click', function(){ lb.style.display='none'; });
+  lb.addEventListener('click', function(e){ if(e.target===lb) lb.style.display='none'; });
+
+  // Subtle hero parallax
+  document.addEventListener('mousemove', function(e){
+    var hero=document.getElementById('hero');
+    var rect=hero.getBoundingClientRect();
+    if(e.clientY>rect.bottom || e.clientY<rect.top) return;
+    var x=(e.clientX-rect.left)/rect.width - .5;
+    var y=(e.clientY-rect.top)/rect.height - .5;
+    hero.style.backgroundPosition=(50 + x*2)+'% '+(50 + y*2)+'%';
+  });
+</script>
+</body>
+</html>
